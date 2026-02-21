@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="character-sheet">
+    <div class="town-header">
+      <h1>Walking Through Willowmere</h1>
+      <p class="town-intro">
+        You wander the cobbled streets of Willowmere, taking in the sights and
+        sounds of the township. Market stalls line the main road, children chase
+        each other between the alleys, and the old stone fountain at the square's
+        center trickles quietly. As you walk, several encounters unfold.
+      </p>
+    </div>
+
+    <div class="quest-list">
+      {% for enc in encounters %}
+        <div class="quest-card township-encounter">
+          <div class="quest-card-header">
+            <h2>{{ enc.npc_name }}</h2>
+            <span class="difficulty-badge difficulty-{{ enc.difficulty | lower }}">
+              {{ enc.difficulty }}
+            </span>
+          </div>
+          <p class="npc-description">
+            <em>{{ enc.npc_description | capitalize }}</em>
+          </p>
+          <p class="encounter-setting">{{ enc.setting }}</p>
+          <blockquote class="encounter-dialogue">
+            {{ enc.dialogue }}
+          </blockquote>
+          <p class="encounter-lead">{{ enc.lead }}</p>
+          <div class="quest-details">
+            <span class="quest-tag">
+              <strong>Reward:</strong> {{ enc.reward }}
+            </span>
+            <span class="quest-tag">
+              <strong>Type:</strong> {{ enc.hook_type }}
+            </span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="button-group">
+      <a class="button" href="{{ url_for('encounter.inn_landing') }}">
+        Back to Town
+      </a>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="character-sheet">
+    <div class="town-header">
+      <h1>The Bulletin Board</h1>
+      <p class="town-intro">
+        You approach the large oak board in the center of the town square. It is
+        covered in layers of parchment -- faded old notices buried beneath newer
+        ones. Nails and bits of wax hold everything in place. A few postings
+        catch your eye.
+      </p>
+    </div>
+
+    <div class="quest-list">
+      {% for quest in quests %}
+        <div class="quest-card bulletin-notice">
+          <div class="quest-card-header">
+            <h2>{{ quest.title }}</h2>
+            <span class="difficulty-badge difficulty-{{ quest.difficulty | lower }}">
+              {{ quest.difficulty }}
+            </span>
+          </div>
+          <p class="quest-posted-by">
+            <em>Posted by {{ quest.posted_by }}</em>
+          </p>
+          <p class="quest-description">{{ quest.description }}</p>
+          <div class="quest-details">
+            <span class="quest-tag">
+              <strong>Reward:</strong> {{ quest.reward }}
+            </span>
+            <span class="quest-tag">
+              <strong>Type:</strong> {{ quest.hook_type }}
+            </span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="button-group">
+      <a class="button" href="{{ url_for('encounter.inn_landing') }}">
+        Back to Town
+      </a>
+    </div>
+  </div>
+{% endblock %}

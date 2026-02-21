@@ -113,3 +113,208 @@ form fieldset {
   border: 1px solid #2c3e50;
   padding: 1rem;
 }
+
+/* ——— Adventure / Town Pages ——— */
+
+.town-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.town-intro {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #4a4a4a;
+  max-width: 680px;
+  margin: 1rem auto;
+}
+
+.character-note {
+  background: #eef2f7;
+  border-left: 4px solid #2c3e50;
+  padding: 0.75rem 1rem;
+  margin: 1rem auto;
+  max-width: 600px;
+  font-size: 0.95rem;
+}
+
+.town-prompt {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-top: 1.5rem;
+}
+
+/* Adventure option cards on the town landing page */
+.adventure-options {
+  display: flex;
+  gap: 1.5rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.adventure-card {
+  flex: 1;
+  min-width: 220px;
+  max-width: 280px;
+  background: #fff;
+  border: 2px solid #2c3e50;
+  border-radius: 6px;
+  padding: 1.5rem 1.2rem;
+  text-decoration: none;
+  color: #2c3e50;
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-align: center;
+}
+
+.adventure-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.adventure-card h2 {
+  font-size: 1.15rem;
+  margin: 0.3rem 0;
+}
+
+.card-location {
+  font-size: 0.85rem;
+  color: #777;
+  margin-bottom: 0.75rem;
+  font-style: italic;
+}
+
+.adventure-card p:last-child {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+/* Quest / rumor / encounter cards */
+.quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.quest-card {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+}
+
+.quest-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.quest-card-header h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+/* Bulletin board style — parchment feel */
+.bulletin-notice {
+  background: #fdfaf3;
+  border: 1px solid #c9b97a;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Tavern rumor style */
+.tavern-rumor {
+  background: #f9f6f0;
+  border-left: 4px solid #8b6914;
+}
+
+/* Township encounter style */
+.township-encounter {
+  background: #f4f8f4;
+  border-left: 4px solid #3a7d44;
+}
+
+.quest-posted-by {
+  color: #777;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.quest-description,
+.rumor-setting,
+.encounter-setting {
+  line-height: 1.65;
+  margin-bottom: 0.75rem;
+}
+
+blockquote.rumor-dialogue,
+blockquote.encounter-dialogue {
+  margin: 1rem 0;
+  padding: 0.75rem 1.25rem;
+  background: #f0ede4;
+  border-left: 3px solid #8b6914;
+  font-style: italic;
+  line-height: 1.7;
+  color: #3a3a3a;
+}
+
+.rumor-lead,
+.encounter-lead {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.6;
+  margin-top: 0.5rem;
+}
+
+.npc-description {
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+/* Quest detail tags */
+.quest-details {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.quest-tag {
+  background: #eef2f7;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* Difficulty badges */
+.difficulty-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.difficulty-easy {
+  background: #d4edda;
+  color: #155724;
+}
+
+.difficulty-medium {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.difficulty-hard {
+  background: #f8d7da;
+  color: #721c24;
+}

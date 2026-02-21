@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="character-sheet">
+    <div class="town-header">
+      <h1>The Grinning Goat Tavern</h1>
+      <p class="town-intro">
+        You push open the heavy wooden door and step into the warm glow of the
+        Grinning Goat. The tavern is busy tonight -- farmers, tradespeople, and
+        a handful of travelers crowd the tables. A bard plucks lazily at a lute
+        in the corner. You find a seat, order a drink, and keep your ears open.
+      </p>
+    </div>
+
+    <div class="quest-list">
+      {% for rumor in rumors %}
+        <div class="quest-card tavern-rumor">
+          <div class="quest-card-header">
+            <h2>{{ rumor.speaker | title }}</h2>
+            <span class="difficulty-badge difficulty-{{ rumor.difficulty | lower }}">
+              {{ rumor.difficulty }}
+            </span>
+          </div>
+          <p class="rumor-setting">{{ rumor.setting }}</p>
+          <blockquote class="rumor-dialogue">
+            {{ rumor.dialogue }}
+          </blockquote>
+          <p class="rumor-lead">{{ rumor.lead }}</p>
+          <div class="quest-details">
+            <span class="quest-tag">
+              <strong>Type:</strong> {{ rumor.hook_type }}
+            </span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="button-group">
+      <a class="button" href="{{ url_for('encounter.inn_landing') }}">
+        Back to Town
+      </a>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="character-sheet town-landing">
+    <div class="town-header">
+      <h1>Welcome to Willowmere</h1>
+      <p class="town-intro">
+        The road has been long, but at last the thatched rooftops and stone walls
+        of Willowmere rise into view. Smoke curls from chimneys, the smell of
+        fresh bread drifts from the bakery near the gate, and the faint sound of
+        a blacksmith's hammer rings out across the square. This quiet township
+        sits at a crossroads between the Briarwood to the west, the Silverfen
+        Marsh to the south, and the farmlands stretching east toward the hills.
+      </p>
+      {% if character_race and char_class %}
+        <p class="character-note">
+          As a <strong>{{ character_race }} {{ char_class }}</strong>, you draw a
+          few curious glances from the townsfolk. Adventurers are not uncommon
+          here, but they usually mean trouble is nearby.
+        </p>
+      {% endif %}
+      <p class="town-prompt">
+        Where would you like to go first?
+      </p>
+    </div>
+
+    <div class="adventure-options">
+      <a class="adventure-card" href="{{ url_for('encounter.bulletin_board') }}">
+        <div class="card-icon">&#128220;</div>
+        <h2>The Bulletin Board</h2>
+        <p class="card-location">Town Square</p>
+        <p>
+          A weathered oak board stands in the center of the square, pinned thick
+          with notices, wanted posters, and pleas for help. Several look freshly
+          posted.
+        </p>
+      </a>
+
+      <a class="adventure-card" href="{{ url_for('encounter.tavern_rumors') }}">
+        <div class="card-icon">&#127866;</div>
+        <h2>The Grinning Goat Tavern</h2>
+        <p class="card-location">Market Street</p>
+        <p>
+          The local tavern is lively tonight. A good place to grab a drink and
+          listen in on what the locals are talking about. Loose lips and strong
+          ale make for interesting leads.
+        </p>
+      </a>
+
+      <a class="adventure-card" href="{{ url_for('encounter.township_encounter') }}">
+        <div class="card-icon">&#128102;</div>
+        <h2>Walk Through Town</h2>
+        <p class="card-location">The Streets of Willowmere</p>
+        <p>
+          Sometimes the best way to find adventure is to let it find you. Take a
+          stroll through the cobbled lanes and see who crosses your path.
+        </p>
+      </a>
+    </div>
+
+    <div class="button-group">
+      <a class="button" href="{{ url_for('characters.step6_summary') }}">
+        Back to Character Sheet
+      </a>
+    </div>
+  </div>
+{% endblock %}
